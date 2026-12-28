@@ -1,0 +1,8 @@
+#!/bin/bash
+# Stub fuer "pveam": Vorlagen gibt es nur auf dem Storage "local".
+echo "pveam $*" >> "${HP_STUB_LOG:-/tmp/hp-stub.log}"
+case "$1" in
+ list) echo "NAME SIZE"; [ "$2" = local ] || exit 0; for t in $PVEAM_LOCAL; do echo "local:vztmpl/$t 100MB"; done;;
+ available) for t in $PVEAM_AVAIL; do echo "system $t"; done;;
+ download) [ "$2" = local ] || { echo "storage '$2' does not support content type 'vztmpl'" >&2; exit 1; };;
+esac; exit 0

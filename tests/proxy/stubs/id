@@ -1,0 +1,5 @@
+#!/bin/bash
+# Stub: simuliert root fuer "id -u", alles andere an das echte id weiterreichen.
+if [ "${1:-}" = "-u" ] && [ $# -eq 1 ]; then echo 0; exit 0; fi
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/tests/proxy/stubs$' | paste -sd: -)
+exec id "$@"

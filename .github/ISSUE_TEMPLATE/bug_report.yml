@@ -1,0 +1,43 @@
+name: Fehler melden
+description: Ein Problem mit HomeHub beschreiben
+title: "[Fehler]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte teile keine Passwörter, Tokens, Wiederherstellungscodes, Schlüssel oder unbereinigte Konfigurationsdateien.
+  - type: input
+    id: version
+    attributes:
+      label: HomeHub-Version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Umgebung
+      description: Proxmox-, Debian-, Browser- und Geräteversion, soweit relevant
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zur Wiedergabe
+      description: Was hast du getan, und was ist passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Bereinigte Meldungen
+      description: Vor dem Einfügen geheime und persönliche Angaben entfernen.
+    validations:
+      required: false

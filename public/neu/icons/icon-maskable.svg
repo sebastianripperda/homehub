@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- HomeHub · maskierbares Symbol: Grund vollflächig, Motiv in der sicheren Zone (Kreis, 80 % Durchmesser). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A222D"/>
+      <stop offset="1" stop-color="#090C11"/>
+    </linearGradient>
+    <radialGradient id="room" cx="256" cy="290" r="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3BE38F" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#3BE38F" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#3BE38F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop offset=".45" stop-color="#3BE38F" stop-opacity=".75"/>
+      <stop offset=".62" stop-color="#3BE38F" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#3BE38F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx=".38" cy=".32" r=".7">
+      <stop offset="0" stop-color="#E2FFEF"/>
+      <stop offset=".22" stop-color="#94F5C2"/>
+      <stop offset=".55" stop-color="#3BE38F"/>
+      <stop offset="1" stop-color="#0B6B3C"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="290" r="200" fill="url(#room)"/>
+  <!-- Motiv wie icon.svg, auf 72 % verkleinert und mittig (passt in den Kreis r = 204,8) -->
+  <g transform="translate(256 256) scale(.72) translate(-256 -258)">
+    <g fill="none" stroke="#ECF0F5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M98 244 256 112l158 132"/>
+      <path d="M142 214v186h228V214"/>
+    </g>
+    <circle cx="256" cy="318" r="118" fill="url(#halo)"/>
+    <circle cx="256" cy="318" r="56" fill="url(#orb)"/>
+    <circle cx="256" cy="318" r="56" fill="none" stroke="#E2FFEF" stroke-opacity=".35" stroke-width="3"/>
+  </g>
+</svg>

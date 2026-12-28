@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Stub fuer "pct" (Proxmox). Zustand: $HP_STUB_STATE (Marker je Container), Log: $HP_STUB_LOG.
+S="${HP_STUB_STATE:-/tmp/hp-stub-state}"; mkdir -p "$S"
+echo "pct $*" >> "${HP_STUB_LOG:-/tmp/hp-stub.log}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+case "$1" in
+  status) [ -f "$S/ct-$2" ] && { echo "status: running"; exit 0; } || exit 2;;
+  create)  # wie Proxmox: Vorlage nur von einem Storage mit Inhaltstyp vztmpl
+    case "$3" in local:vztmpl/*) ;; *) echo "lvm name '${3#*:}' contains illegal characters" >&2; exit 255;; esac
+    touch "$S/ct-$2";;
+  start|stop) :;;
+  destroy) rm -f "$S/ct-$2"; echo "DESTROYED $2" >> "${HP_STUB_LOG:-/tmp/hp-stub.log}";;
+  pull)  # pct pull <ctid> <remote> <local>
+    [ "$3" = "/etc/caddy/Caddyfile" ] || exit 0
+    [ "${STUB_PULL_FAIL:-}" = "$2" ] && exit 1
+    cp "$HERE/../fixtures/Caddyfile" "$4";;
+  push)  # pct push <ctid> <local> <remote> ; Inhalt wird fuer die Tests abgelegt
+    cp "$3" "$S/pushed-$(basename "$4")";;
+  exec) shift 3
+    [ "$1" = runuser ] && shift 4   # runuser -u <user> -- <befehl>
+    case "$1" in
+      getent) echo "1.2.3.4 deb.debian.org";;
+      test|bash|rm|cp|mv|chown|systemctl) exit 0;;
+      journalctl)  # Zertifikat fuer jeden Host der uebertragenen Caddyfile melden (STUB_CERT_FAIL=1: keins)
+        [ "${STUB_CERT_FAIL:-0}" = 1 ] && exit 0
+        cat "$S"/pushed-Caddyfile* 2>/dev/null | grep -oE "^[a-zA-Z0-9.-]+ [{]" | sed "s/ {$//" | while read -r h; do echo "sample: certificate obtained successfully for $h"; done;;
+      /usr/bin/caddy)
+        case "$2" in
+          validate)  # wie echtes Caddy: validate kennt kein --environ
+            case " $* " in *" --environ "*) echo "Error: unknown flag: --environ" >&2; exit 1;; esac
+            [ "${STUB_VALIDATE_FAIL:-0}" = 1 ] && exit 1 || exit 0;;
+          version) echo "v2.0.0";;
+        esac;;
+    esac;;
+esac
+exit 0

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- HomeHub · einfarbig (Android-Themen-Symbole): nur Form, eine Farbe, transparenter Grund, sichere Zone wie maskable. -->
+  <g transform="translate(256 256) scale(.62) translate(-256 -258)" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 244 256 112l158 132"/>
+    <path d="M142 214v186h228V214"/>
+    <circle cx="256" cy="318" r="50" fill="#FFFFFF" stroke="none"/>
+  </g>
+</svg>

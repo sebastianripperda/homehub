@@ -1,0 +1,14 @@
+./public
+./cli.js
+./knx.js
+./lib.js
+./server.js
+./statuslight.js
+./push.js
+./proxmox.js
+./unifi.js
+./package.json
+./update.js
+./update-setup.sh
+./install/update-pubkey.pem
+./auto.js

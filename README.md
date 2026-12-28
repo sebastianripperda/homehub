@@ -2,17 +2,34 @@
 
 HomeHub ist ein selbst gehostetes Portal für den Haushalt. Es bündelt Web-Anwendungen, KNX-Steuerung und Benutzerrechte in einer responsiven Oberfläche für PC, Tablet und Smartphone.
 
-> **Projektstatus:** HomeHub ist eine frühe öffentliche Veröffentlichung. Die automatisierten KNX-Tests verwenden ein simuliertes Gateway. Tests auf echtem Proxmox, mit KNX-Hardware und in allen Browsern stehen noch aus. Bitte prüfe Code und Netzwerkkonfiguration vor einem produktiven Einsatz.
+HomeHub läuft **eigenständig**: Ein Proxmox-Container mit Node.js genügt, zusätzliche Laufzeitpakete, Cloud-Konten oder andere Projekte sind nicht nötig. Alle Anbindungen (KNX, Proxmox, UniFi, Web-Anwendungen, Haus-KI, RetroHub) sind optional und bleiben aus, bis du sie selbst einträgst. Der Installer setzt keine Domäne, keine Hostnamen und keine Beispieldaten.
+
+> **Projektstatus:** HomeHub wird in einem echten Haushalt mit KNX, Proxmox und Wand-Tablet betrieben. Die automatisierten Tests verwenden simulierte Gegenstellen (KNX-Gateway, Proxmox, UniFi, RetroHub). Andere KNX-Installationen, Browser und Netzwerke sind weniger erprobt. Bitte prüfe Code und Netzwerkkonfiguration vor einem produktiven Einsatz.
 
 ## Funktionen
 
-- Responsives Portal mit hellem und dunklem Design
-- Einbindung von Jellyfin, Paperless-ngx, Vaultwarden, Haus-KI, RetroHub und weiteren Web-Anwendungen
-- Benutzer-, Raum- und Anwendungsrechte, einschließlich Tablet-Konten
-- KNX-Steuerung für Licht, Dimmer, Rollläden und Thermostate
-- Getrennte Gruppenadressen für Befehle und Rückmeldungen, Telegramm-Monitor und Rückmeldungs-Tests
-- Proxmox-Installer für einen unprivilegierten LXC-Container
-- Aktualisierung ohne Löschen der Portal-Konfiguration und gespeicherten Daten
+**Portal**
+- Responsive Oberfläche „Statuslicht“ für PC, Tablet und Smartphone, hell und dunkel, als App installierbar (PWA, offline-fähige Hülle)
+- Anwendungen einbinden (Jellyfin, Paperless-ngx, Vaultwarden, Home Assistant oder beliebige Web-Apps), mit Kacheln für Jellyfin, Paperless und RetroHub
+- Benutzer, Räume und Rechte, einschließlich Tablet-Konten; Sitzungsübersicht und Notfallcode
+- **Statuslicht:** eine Ampel für das ganze Heimnetz – Erreichbarkeit der Apps, HTTPS-Zertifikate, Proxy, optional Proxmox-Sicherungen, Speicherplatz und Neustart einzelner Container
+- Push-Mitteilungen (Web Push ohne Fremddienst-Bibliothek) für Störungen, Automatik und Anfragen aus Apps
+
+**Haus (KNX)**
+- Licht, Dimmer, Schalter, Rollläden und Thermostate über KNX/IP, getrennte Adressen für Befehl und Rückmeldung, Telegramm-Monitor
+- **Automatik:** Szenen, Regeln nach Uhrzeit, Sonnenauf- und -untergang oder Anwesenheit, Feiertage, „Heute aussetzen“
+- Heizplan je Raum, Abwesend-Modus und Urlaubsmodus mit Anwesenheitssimulation
+- Verlauf je Raum: Temperaturen, geschätzte Heizzeiten, Licht und Rollläden
+- Optional Anwesenheit über einen UniFi-Controller (WLAN-Geräte)
+
+**Wand-Tablet**
+- Raster aller Räume, Szenen, Diashow mit Uhr, Kalender, Wetter, Verbrauch und eigenen Fotos, Nachtmodus
+- PIN zum Beenden, Sprachsteuerung über eine eigene Gegenstelle (z. B. Haus-KI)
+
+**Betrieb**
+- Proxmox-Installer für einen unprivilegierten LXC-Container, Aktualisierung ohne Datenverlust mit Rückfall bei Fehlstart
+- Signierte Update-Pakete (`.hhpkg`), im Portal einspielbar
+- Optionale Skripte für einen Caddy-Reverse-Proxy mit Let's-Encrypt-Zertifikaten über Cloudflare-DNS und gemeinsamer Anmeldung (`proxy/`, siehe [`docs/PROXY.md`](docs/PROXY.md))
 - Node.js-Server ohne zusätzliche Laufzeitpakete
 
 ## Schnellstart auf Proxmox VE
@@ -58,29 +75,32 @@ HomeHub speichert Anmeldedaten und Tokens für angebundene Dienste. Teile niemal
 - Proxmox VE und Zugriff als `root` für die Container-Installation
 - Debian-LXC-Vorlage; der Installer bevorzugt Debian 13 und kann auf Debian 12 zurückfallen
 - Node.js 18 oder neuer im Container
-- Netzwerkzugriff des Containers auf die KNX/IP-Schnittstelle und die gewünschten Web-Anwendungen
+- Optional: Netzwerkzugriff des Containers auf die KNX/IP-Schnittstelle und die gewünschten Web-Anwendungen
+- Push-Mitteilungen brauchen Internetzugang (Apple/Google); alles andere läuft im Heimnetz ohne Internet
 - Für sicheren Zugriff von außen: separat eingerichteter Reverse-Proxy mit TLS und passende Firewall-Regeln
 
 ## Entwicklung und Tests
 
-Der KNX-Regressionstest startet einen lokalen Portalserver und ein simuliertes Gateway. Die lokalen Testports `18080` und `13671` müssen frei sein. Es werden keine Telegramme an echte KNX-Geräte gesendet.
+Die Tests starten lokale Portalserver mit simulierten Gegenstellen (KNX-Gateway, Proxmox, UniFi, RetroHub). Jeder Lauf wählt freie lokale Ports. Es werden keine Telegramme an echte KNX-Geräte gesendet.
 
 ```bash
 npm test
 npm run build:release
 ```
 
-`npm run build:release` baut die Oberfläche und den Installer neu und erzeugt das Installationsarchiv unter `release-assets/homehub-install.tar.gz`.
+`npm run build:release` baut die Oberfläche und den Installer neu und erzeugt das Installationsarchiv unter `release-assets/homehub-install.tar.gz`. `npm run build:package` erzeugt ein signiertes Update-Paket; dafür brauchst du einen eigenen Signaturschlüssel (siehe [`docs/PUBLISHING.md`](docs/PUBLISHING.md)).
 
 ## Projektdateien
 
 - `server.js`, `cli.js`, `lib.js`, `knx.js`: Server, Admin-Befehle, gemeinsame Funktionen und KNX/IP
-- `frontend/`: Oberflächenquellen
-- `public/index.html`: erzeugte und ausgelieferte Oberfläche
+- `auto.js`, `statuslight.js`, `push.js`, `proxmox.js`, `unifi.js`, `update.js`: Automatik, Statuslicht, Web Push, Proxmox-, UniFi-Anbindung und Aktualisierung
+- `ui/`: Oberflächenquellen (Statuslicht)
+- `public/neu/`: daraus erzeugte, ausgelieferte Oberfläche
 - `install/` und `homehub-install.sh`: Installer-Vorlage und fertiger Installer
 - `release-assets/`: Installationsarchiv für ein GitHub-Release
 - `tools/`: Build- und Paketierungsskripte
-- `test-knx.js`: KNX-Regressionstest mit simuliertem Gateway
+- `test-*.js`: Tests mit simulierten Gegenstellen (`npm test`)
+- `proxy/`: optionale Reverse-Proxy-Skripte
 - `docs/`: Installations-, Architektur-, KNX- und Veröffentlichungshinweise
 - `.github/`: Vorlagen für Fehlerberichte, Funktionswünsche und Pull Requests
 

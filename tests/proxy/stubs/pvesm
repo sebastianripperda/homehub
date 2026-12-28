@@ -1,0 +1,6 @@
+#!/bin/bash
+# Stub fuer "pvesm status": "local" nimmt Vorlagen auf, "local-lvm" nur Container-Festplatten.
+printf 'Name Type Status Total Used Available %%\n'
+printf 'local dir active 1 1 1 1%%\n'
+case " $* " in *" vztmpl "*) exit 0;; esac
+printf 'local-lvm lvmthin active 1 1 1 1%%\n'
