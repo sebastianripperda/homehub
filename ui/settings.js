@@ -544,8 +544,8 @@
   function pinRowHtml() {
     const tp = (S.me.settings || {}).tabletPin;
     return '<div class="setting-row"><div class="grow"><b>' + ico('lock') + ' PIN für das Wand-Tablet</b><small>„Beenden“ am Tablet fragt sie ab · 4–8 Ziffern · nach 5 Fehlversuchen 5 min gesperrt</small></div>' + (tp ? '<span class="tag tag-ok">Gesetzt</span>' : '<span class="tag">Keine</span>') + '</div>' +
-      '<div class="setting-row" style="border-top:0;padding-top:0;flex-wrap:wrap;gap:10px"><input class="input" id="tp-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="Neue PIN" style="width:150px">' +
-      '<input class="input" id="tp-pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="Wiederholen" style="width:150px">' +
+      '<div class="setting-row" style="border-top:0;padding-top:0;flex-wrap:wrap;gap:10px;align-items:flex-end"><div class="field" style="width:150px"><label class="label" for="tp-pin">Neue PIN</label><input class="input" id="tp-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></div>' +
+      '<div class="field" style="width:150px"><label class="label" for="tp-pin2">PIN wiederholen</label><input class="input" id="tp-pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></div>' +
       '<button class="btn btn-secondary" type="button" data-s="tp-save">' + svg('lock') + 'PIN speichern</button>' + (tp ? '<button class="btn btn-ghost" type="button" data-s="tp-del">Entfernen</button>' : '') + '</div>' +
       (tp ? '<div class="setting-row" style="border-top:0;padding-top:0"><div class="grow"><b>Auch für die Diashow-Einstellungen</b><small>Aus: jeder darf am Tablet umstellen (Entscheidung vom 26.12.)</small></div>' +
         '<label class="switch"><input type="checkbox" data-s="tp-slides"' + (tp.slides ? ' checked' : '') + '><span class="switch-track"></span><span class="sr-only">PIN auch für die Diashow</span></label></div>' : '');

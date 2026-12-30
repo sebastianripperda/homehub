@@ -400,7 +400,7 @@ async function main() {
   /* Einstellungen › Dienste (Mockup dienste.html): Zugang anlegen, Schlüssel einmal sichtbar, Liste */
   await shot('dienste-pc-dunkel', Object.assign({ theme: 'dark', url: base + '#/einstellungen/dienste', before: "(async()=>{await new Promise(r=>setTimeout(r,900));document.getElementById('svc-name').value='Haus-KI';document.getElementById('svc-ip').value='192.168.1.210';" +
     "document.getElementById('svc-form').requestSubmit();await new Promise(r=>setTimeout(r,900));const e=document.getElementById('dienste');const t=e.querySelector('.token code');if(!t||!/^hhs_/.test(t.textContent))throw new Error('Schlüssel wird nicht angezeigt');" +
-    "if(!/nur von 192\.168\.10\.210/.test(e.textContent))throw new Error('Zugang fehlt in der Liste');e.scrollIntoView()})()" }, PC, { h: 1000 }));
+    "if(!/nur von 192\.168\.1\.210/.test(e.textContent))throw new Error('Zugang fehlt in der Liste');e.scrollIntoView()})()" }, PC, { h: 1000 }));
   await shot('dienste-handy-hell', Object.assign({ theme: 'light', url: base + '#/einstellungen/dienste', before: "(async()=>{await new Promise(r=>setTimeout(r,900));document.getElementById('dienste').scrollIntoView();if(document.documentElement.scrollWidth>innerWidth)throw new Error('Dienste ragt seitlich heraus');if(document.querySelector('#dienste .token'))throw new Error('Schlüssel nach Neuladen noch sichtbar')})()" }, HANDY));
   /* Einstellungen › Aktualisierung (Mockup aktualisierung.html): abgelehntes Paket, geprüftes Paket, laufende Aktualisierung */
   {

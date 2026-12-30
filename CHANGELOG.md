@@ -2,6 +2,17 @@
 
 ## Unveröffentlicht
 
+## 2.23.0 – 30.12.2026
+
+- **Bedienung auf Handy, Tablet und PC überarbeitet** (UX-Prüfung in 8 Breiten). Am PC sieht alles aus wie bisher.
+- Haus: Raumkarten bei 1024 px wieder mit Raumnamen (zwei Spalten bis 1279 px, eine bis 860 px); Zustandszeile endet mit „…“ statt mitten im Wort.
+- Übersicht: Die Statuslicht-Karte stellt ihre Knöpfe auf Tablets unter den Text; der Hinweis „Als App installieren“ verschiebt die Seite nicht mehr nachträglich.
+- Wand-Tablet hochkant: Kopfzeile zweizeilig, alle Knöpfe erreichbar, Räume scrollen; quer bleibt die Uhr frei und die Statuslicht-Pille lesbar.
+- Tablets: Seitenleiste zeigt die Namen unter den Symbolen; Tippflächen auf Touch-Geräten mindestens 44 px; Eingabefelder 16 px (kein Zoom unter iOS).
+- Handy: Fließtext 16 px, Beschriftung der unteren Leiste 12 px.
+- Einstellungen: Kacheln vierspaltig erst bei genug Breite. Tabellen scrollen nur noch in ihrem Rahmen.
+- Barrierefreiheit: sichtbare Beschriftungen für die Tablet-PIN, Feiertage-Auswahl beschriftet, Bernstein-Text im hellen Design mit 4,5 : 1 Kontrast.
+
 ## 2.22.1 – 28.12.2026
 
 - Beispieladressen in Oberfläche, Meldungen und Konsole neutral (192.168.1.x, example.org).

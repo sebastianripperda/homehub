@@ -4,7 +4,7 @@
    - Nie zwischengespeichert: /api/ (Daten, Anmeldung, Live-Ereignisse) und andere Ursprünge (eingebettete Apps).
    Die Version setzt tools/build-ui.py aus dem Inhalt aller Dateien – jedes Update erzeugt einen neuen Speicher. */
 'use strict';
-const VERSION = 'e55533124bf9';
+const VERSION = 'efbaa5132daa';
 const CACHE = 'homehub-' + VERSION;
 const BASE = '/neu/';
 /* Seitenaufrufe, die die neue Oberfläche liefern (alles andere, z. B. /api/, geht unverändert ans Netz) */

@@ -68,6 +68,7 @@
    48. Heizung       .thermo-note, gesperrte Stepper-Knöpfe – seit 2.15.0
    49. Diashow       .ds-bar, .ds-*, .cal-* (Tablet-Diashow, Kalender) – seit 2.16.0
    50. Automatik     .au-* (Regeln, Szenen, Tagesablauf), .au-tsum am Tablet – seit 2.17.0
+   51. Usability     Breakpoints, Touch-Ziele, Schriftgrößen aus der UX-Prüfung – seit 2.23.0
    ===================================================================== */
 
 /* == 1. Tokens ======================================================== */
@@ -2494,3 +2495,82 @@ body.is-app.is-focus .content-app{padding:0}
 .rh-lock-menu{display:flex;flex-wrap:wrap;gap:6px}
 .rh-lock-menu[hidden]{display:none}
 .au-act .au-time[data-au=act-rh-until]{min-width:104px}
+
+/* == 51. Usability (seit 2.23.0, UX-Prüfung vom 30.12.2026) ============= */
+/* Nr. 1: Raumkarten erst ab 1280 px dreispaltig (bei 1024 px neben der Seitenleiste fehlten die Raumnamen) */
+@media (min-width:601px) and (max-width:1279px){ .rooms{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:601px) and (max-width:860px){ .rooms{grid-template-columns:minmax(0,1fr)} }
+/* Nr. 9: Zustandszeile endet mit Auslassungspunkten statt mitten im Wort */
+.room-sub-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Nr. 2: Statuslicht-Karte – Knöpfe unter 1200 px unter dem Text statt daneben */
+@media (min-width:761px) and (max-width:1199px){
+  .status-card{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"o t" ". a" "f f"}
+  .sc-act{justify-content:flex-start;margin-top:14px}
+}
+/* Nr. 4: Tablet-Kopfzeile – Statuslicht-Pille behält Platz, Datum kürzt zuerst */
+.t-clock{flex:0 1 auto}
+.t-clock b{flex:none}
+.t-date{min-width:0;overflow:hidden}
+.t-date span{overflow:hidden;text-overflow:ellipsis}
+.t-mood{overflow:hidden;min-width:200px}
+.t-mood .mood-kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Nr. 3: Tablet hochkant – Kopfzeile zweizeilig, Kopfreihe darf umbrechen */
+@media (max-width:900px){
+  .t-frame{grid-template-rows:auto minmax(0,1fr)}
+  .t-top{flex-wrap:wrap;row-gap:10px;padding:12px 16px}
+  .t-top > .grow{flex:0 0 100%;height:0}
+  /* Zeile 1: Uhr und Zurück/Beenden, Zeile 2: Statuslicht, Sprechen, Heute, Hell/Dunkel */
+  .t-top > .t-clock{order:-2}
+  .t-top > [data-k="t-exit"]{order:-1;margin-left:auto}
+  .t-mood{flex:1 1 0;height:64px}
+  .t-mood .mood-title{white-space:nowrap}
+  .t-headrow{flex-wrap:wrap;row-gap:8px;flex:none;height:auto}
+  .t-mode{margin-left:0}
+  /* Hochkant reicht die Höhe nicht für alle Räume ohne Scrollen: Hauptbereich scrollt, jede Raumkarte bleibt vollständig */
+  .t-main{overflow-y:auto}
+  .t-rooms{flex:none;grid-template-rows:none;grid-auto-rows:minmax(170px,auto)}
+}
+/* Quer zwischen 901 und 1180 px: Datum ausblenden statt auf „M…“ zu kürzen, die Uhr bleibt */
+@media (min-width:901px) and (max-width:1180px){ .t-date{display:none} }
+/* Nr. 11: Tabellen scrollen nur in ihrem Rahmen (vorher ragten Inhalte bei Touch/Zoom aus dem Scrollbereich und die ganze Seite scrollte) */
+.table-wrap{contain:paint}
+/* Tablet-Ansicht auf sehr schmalen Geräten: Modus-Umschalter passt in die Zeile */
+@media (max-width:600px){ .t-mode{max-width:100%} .t-mode .segmented-item{padding:0 12px;font-size:15px} }
+/* Nr. 10: Einstellungskacheln – vier Spalten erst bei genug Breite */
+.set-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+/* Nr. 16: Raum-Reiter und Typ-Filter auf Tablets untereinander */
+@media (min-width:601px) and (max-width:1100px){ .room-filter{flex-wrap:wrap;row-gap:10px} .room-filter .tabs{flex:1 1 100%} }
+/* Nr. 15: Abstand zwischen Hinweis und Inhalt auf der Automatik-Seite */
+.banner + .au-grid{margin-top:20px}
+/* Nr. 17: Beschriftung der Handy-Leiste */
+.tabbar-item{font-size:12px}
+/* Nr. 8 + A: Symbolleiste (Tablet, Handy quer) – Abschnittstitel als Linie, Namen sichtbar unter dem Symbol */
+@media (min-width:601px) and (max-width:1023px){
+  .app{grid-template-columns:88px minmax(0,1fr)}
+  .sidebar{overflow-y:auto;scrollbar-width:none;padding-left:6px;padding-right:6px}
+  .nav-label{font-size:0;letter-spacing:0}
+  .nav-item{flex-direction:column;justify-content:center;gap:3px;width:76px;min-height:58px;padding:6px 2px}
+  .nav-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:none;max-width:100%;font-size:10px;line-height:1.15;
+    text-align:center;white-space:normal;overflow-wrap:normal;hyphens:auto;font-weight:500}
+  .nav-item.is-active .nav-text{font-weight:650}
+}
+/* Nr. 5–7: Touch-Geräte – Felder 16 px (kein Zoom unter iOS), Tippflächen mindestens 44 px; am PC unverändert */
+@media (pointer:coarse){
+  .input,.select,.textarea,.big-search input{font-size:16px}
+  .btn,.segmented-item,.tabs-item,.search-trigger,.set-back,.au-chip{min-height:44px}
+  .au-chip{height:auto;min-width:44px}
+  .icon-btn{min-width:44px;min-height:44px}
+  .lamps{gap:8px}
+  .lamp[data-k="room-sheet"]{min-height:44px;padding:4px 12px}
+  .app-row-link{min-height:44px;justify-content:center}
+  .nav-item{min-height:48px}
+}
+/* B: Fließtext auf dem Handy 16 px */
+@media (max-width:600px){
+  body{font-size:16px}
+  .page-head p,.hero p,.sc-sub,.banner-sub,.card-sub,.empty p,.section p{font-size:16px}
+  .hint{font-size:14px}
+}
+/* C: Bernstein-Text im hellen Design mit 4,5 : 1 Kontrast */
+:root[data-theme="light"] .heat-state{color:color-mix(in srgb,var(--c-ki) 52%,#3A2400)}
+@media (prefers-color-scheme: light){ :root:not([data-theme]) .heat-state{color:color-mix(in srgb,var(--c-ki) 52%,#3A2400)} }

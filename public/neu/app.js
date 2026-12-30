@@ -111,13 +111,15 @@
   if ('serviceWorker' in navigator && window.isSecureContext) {
     addEventListener('load', () => { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => { /* ohne Offline-Start weiter */ }); });
   }
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; const b = $('#install-slot'); if (b) b.innerHTML = installHtml(); });
-  addEventListener('appinstalled', () => { S.installEvt = null; const b = $('#install-slot'); if (b) b.innerHTML = ''; toast('HomeHub ist installiert.'); });
+  /* Installierbar merken: Beim nächsten Laden steht der Hinweis sofort da, statt die Seite nachträglich zu verschieben (CLS) */
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; store.set('hh-installable', 1); const b = $('#install-slot'); if (b) b.innerHTML = installHtml(); });
+  setTimeout(() => { if (!S.installEvt && store.get('hh-installable', 0)) { store.set('hh-installable', 0); const b = $('#install-slot'); if (b && !isIOS) b.innerHTML = installHtml(); } }, 6000);
+  addEventListener('appinstalled', () => { S.installEvt = null; store.set('hh-installable', 0); const b = $('#install-slot'); if (b) b.innerHTML = ''; toast('HomeHub ist installiert.'); });
   /* Hinweis nur, wenn installierbar und nicht in den letzten 30 Tagen geschlossen */
   function installHtml() {
     if (standalone() || Date.now() - (store.get('hh-sl-install-off', 0) || 0) < 30 * 86400000) return '';
     const x = '<button class="icon-btn" type="button" data-act="install-off" aria-label="Hinweis schließen">' + ico('x') + '</button>';
-    if (S.installEvt) {
+    if (S.installEvt || store.get('hh-installable', 0)) {
       return '<div class="banner install-banner show-mobile" role="region" aria-label="App installieren"><img class="install-icon" src="/neu/icons/icon.svg" alt="">' +
         '<div class="banner-text"><b>HomeHub als App installieren</b><div class="banner-sub">Eigenes Symbol, Vollbild und später Benachrichtigung bei Rot.</div></div>' +
         '<button class="btn btn-primary" type="button" data-act="install">' + svg('install') + 'Installieren</button>' + x + '</div>' +

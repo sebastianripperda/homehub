@@ -196,7 +196,7 @@
       ? '<div class="room-devices">' + ['light', 'switch', 'blind', 'thermo', 'sensor'].filter(k => groups[k]).map(k => '<div class="dev-group"><div class="kicker dev-kicker"><span>' + KICK[k] + '</span>' + groupActs(r.id, k, groups[k]) + '</div><div class="dev-list">' + groups[k].map(devHtml).join('') + '</div></div>').join('') + '</div>'
       : '<div class="dev-list">' + ds.map(devHtml).join('') + '</div>';
     return '<article class="card room' + (lit ? ' is-lit' : '') + (open ? ' is-open' : '') + (V.room !== 'all' ? ' room-full' : open && ds.length > 3 ? ' room-wide' : '') + '" data-room="' + esc(r.id) + '"><div class="room-head">' +
-      '<div class="room-main" data-k="toggle-room" data-id="' + esc(r.id) + '"><div class="room-name"><h3>' + esc(r.name) + '</h3><div class="room-sub"><i class="lamp-dot"></i>' + roomSub(r.id) + '</div></div>' +
+      '<div class="room-main" data-k="toggle-room" data-id="' + esc(r.id) + '"><div class="room-name"><h3>' + esc(r.name) + '</h3><div class="room-sub"><i class="lamp-dot"></i><span class="room-sub-t">' + roomSub(r.id) + '</span></div></div>' +
       (t && t.cur != null && !t.stale ? '<div class="room-temp">' + fmt(t.cur) + '<small>°C</small></div>' : '') + '</div>' +
       (lights.length && canCtl() ? '<label class="switch switch-warm room-quick"><input type="checkbox" data-k="room-on" data-id="' + esc(r.id) + '"' + (lit ? ' checked' : '') + ' aria-label="Licht ' + esc(r.name) + '"><span class="switch-track"></span></label>' : '') +
       (V.room !== 'all' ? '<button class="icon-btn room-chev" type="button" data-k="toggle-room" data-id="' + esc(r.id) + '" aria-label="Zurück zu allen Räumen">' + ico('x') + '</button>'

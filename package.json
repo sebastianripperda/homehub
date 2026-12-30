@@ -1,6 +1,6 @@
 {
   "name": "homehub-portal",
-  "version": "2.22.1",
+  "version": "2.23.0",
   "description": "Selbst gehostetes Heimportal für Proxmox LXC mit Web-Apps, KNX-Steuerung und Benutzerrechten.",
   "main": "server.js",
   "license": "MIT",
